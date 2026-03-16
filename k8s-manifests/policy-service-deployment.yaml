@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: policy-service-deployment
+  labels:
+    app: insurance-policy
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: insurance-policy
+  template:
+    metadata:
+      labels:
+        app: insurance-policy
+    spec:
+      containers:
+      - name: insurance-policy
+        image: insuranceacr.azurecr.io/policy-service:latest
+        ports:
+        - containerPort: 5002
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: policy-service-svc
+spec:
+  selector:
+    app: insurance-policy
+  ports:
+    - protocol: TCP
+      port: 5002
+      targetPort: 5002
+  type: ClusterIP
